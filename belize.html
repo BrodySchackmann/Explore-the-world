@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Belize</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    margin: 0;
+    color: #333;
+}
+header { padding: 25px 5%; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
+.container {
+    display: flex;
+    gap: 35px;
+    padding: 10px 5%;
+    align-items: flex-start;
+}
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+.country-image {
+    width: 100%;
+    border-radius: 12px;
+}
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
+}
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇧🇿 Belize</h1>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Blue_Hole.jpg"
+        alt="Great Blue Hole in Belize">
+    </div>
+
+    <div class="right">
+        <h2>About Belize</h2>
+
+        <p>
+        Belize is a small country in Central America, located
+        on the Caribbean coast. Its capital city is Belmopan.
+        Belize is famous for its beautiful beaches, tropical
+        forests and coral reefs. It also has many ancient Maya
+        archaeological sites.
+        </p>
+
+        <h2>5 Interesting Facts About Belize</h2>
+
+        <ol>
+            <li>The capital city of Belize is Belmopan.</li>
+            <li>English is the official language of Belize.</li>
+            <li>Belize is home to part of the second-largest barrier reef system in the world.</li>
+            <li>The Great Blue Hole is one of its most famous natural attractions.</li>
+            <li>Belize has many ancient Maya archaeological sites.</li>
+        </ol>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-button">← Back to Homepage</a>
+
+</body>
+</html>
