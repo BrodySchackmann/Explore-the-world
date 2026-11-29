@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,6 +75,47 @@ li {
         box-sizing: border-box;
     }
 }
+
+/* Rating Pop-up */
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.stars {
+    font-size: 35px;
+    color: lightgray;
+    cursor: pointer;
+}
+
+.stars span:hover {
+    color: gold;
+}
 </style>
 </head>
 
@@ -114,6 +156,59 @@ li {
 </div>
 
 <a href="index.html" class="back-button">← Back to Homepage</a>
+
+<div id="ratingPopup" class="popup">
+    <div class="popup-content">
+
+        <span class="close" onclick="closePopup()">&times;</span>
+
+        <h2>Enjoying Explore the World?</h2>
+        <p>How would you rate your experience?</p>
+
+        <div class="stars">
+            <span onclick="rate(1)">★</span>
+            <span onclick="rate(2)">★</span>
+            <span onclick="rate(3)">★</span>
+            <span onclick="rate(4)">★</span>
+            <span onclick="rate(5)">★</span>
+        </div>
+
+        <p id="ratingMessage"></p>
+
+    </div>
+</div>
+
+<script>
+
+window.onload = function() {
+
+    if (!localStorage.getItem("hasRatedPopup")) {
+
+        document.getElementById("ratingPopup").style.display = "flex";
+
+        localStorage.setItem("hasRatedPopup", "true");
+    }
+
+};
+
+function closePopup() {
+    document.getElementById("ratingPopup").style.display = "none";
+}
+
+function rate(stars) {
+
+    document.getElementById("ratingMessage").innerHTML =
+        "Thank you for rating us " + stars + "/5 stars!";
+
+    let allStars = document.querySelectorAll(".stars span");
+
+    allStars.forEach((star, index) => {
+        star.style.color = index < stars ? "gold" : "lightgray";
+    });
+
+}
+
+</script>
 
 </body>
 </html>
