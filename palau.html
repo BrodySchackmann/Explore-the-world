@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Palau</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    margin: 0;
+    color: #333;
+}
+header { padding: 25px 5%; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
+.container {
+    display: flex;
+    gap: 35px;
+    padding: 10px 5%;
+    align-items: flex-start;
+}
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+.country-image {
+    width: 100%;
+    border-radius: 12px;
+}
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
+}
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇵🇼 Palau</h1>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_Islands_Palau.jpg"
+        alt="Rock Islands in Palau">
+    </div>
+
+    <div class="right">
+        <h2>About Palau</h2>
+
+        <p>
+        Palau is an island country in the western Pacific Ocean.
+        Its capital city is Ngerulmud, located on Babeldaob Island.
+        Palau is famous for its clear blue waters, coral reefs
+        and hundreds of islands. Its marine environment is home
+        to many different types of sea life.
+        </p>
+
+        <h2>5 Interesting Facts About Palau</h2>
+
+        <ol>
+            <li>The capital city of Palau is Ngerulmud.</li>
+            <li>Palau is made up of more than 300 islands.</li>
+            <li>Palauan and English are the official languages.</li>
+            <li>The Rock Islands Southern Lagoon is a UNESCO World Heritage Site.</li>
+            <li>Palau is known for its rich marine biodiversity and coral reefs.</li>
+        </ol>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-button">← Back to Homepage</a>
+
+</body>
+</html>
