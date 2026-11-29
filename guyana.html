@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Guyana</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    margin: 0;
+    color: #333;
+}
+header { padding: 25px 5%; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
+.container {
+    display: flex;
+    gap: 35px;
+    padding: 10px 5%;
+    align-items: flex-start;
+}
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+.country-image {
+    width: 100%;
+    border-radius: 12px;
+}
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
+}
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇬🇾 Guyana</h1>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaieteur_Falls.jpg"
+        alt="Kaieteur Falls in Guyana">
+    </div>
+
+    <div class="right">
+        <h2>About Guyana</h2>
+
+        <p>
+        Guyana is a country on the northern coast of South America.
+        Its capital city is Georgetown. The country is known for
+        its rainforests, rivers and waterfalls. One of its most
+        famous natural attractions is Kaieteur Falls, which is
+        surrounded by tropical rainforest.
+        </p>
+
+        <h2>5 Interesting Facts About Guyana</h2>
+
+        <ol>
+            <li>The capital city of Guyana is Georgetown.</li>
+            <li>English is the official language of Guyana.</li>
+            <li>Kaieteur Falls is one of the country's most famous landmarks.</li>
+            <li>Guyana is home to large areas of tropical rainforest.</li>
+            <li>Guyana borders Venezuela, Brazil and Suriname.</li>
+        </ol>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-button">← Back to Homepage</a>
+
+</body>
+</html>
