@@ -1,1 +1,105 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Botswana</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    margin: 0;
+    color: #333;
+}
+header { padding: 25px 5%; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
+.container {
+    display: flex;
+    gap: 35px;
+    padding: 10px 5%;
+    align-items: flex-start;
+}
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+.country-image {
+    width: 100%;
+    border-radius: 12px;
+}
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
+}
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇧🇼 Botswana</h1>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Okavango_Delta.jpg"
+        alt="Okavango Delta in Botswana">
+    </div>
+
+    <div class="right">
+        <h2>About Botswana</h2>
+
+        <p>
+        Botswana is a landlocked country in Southern Africa.
+        Its capital city is Gaborone. The country is known
+        for its large wildlife populations, beautiful landscapes
+        and the famous Okavango Delta, which is an important
+        natural habitat for many animals.
+        </p>
+
+        <h2>5 Interesting Facts About Botswana</h2>
+
+        <ol>
+            <li>The capital city of Botswana is Gaborone.</li>
+            <li>Botswana is a landlocked country in Southern Africa.</li>
+            <li>The official language is English, while Setswana is widely spoken.</li>
+            <li>The Okavango Delta is one of Botswana's most famous natural features.</li>
+            <li>The national currency is the Botswana pula.</li>
+        </ol>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-button">← Back to Homepage</a>
+
+</body>
+</html>
+
