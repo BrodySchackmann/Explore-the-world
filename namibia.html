@@ -7,70 +7,90 @@
 <title>Explore Namibia</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f5ff;
     margin: 0;
+    padding: 30px 5%;
     color: #333;
 }
 
-header {
-    padding: 25px 5%;
-}
-
 h1 {
-    margin: 0;
-    color: #243b64;
+    color: #24618b;
+    font-size: 38px;
+    margin-bottom: 40px;
 }
 
 .container {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
     gap: 35px;
-    padding: 10px 5%;
+    align-items: start;
 }
 
-.left, .right {
-    width: 50%;
-}
-
-.country-image {
+.left {
     width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 12px;
 }
 
 .right {
     background-color: white;
-    padding: 25px;
+    padding: 26px;
     border-radius: 12px;
 }
 
+.country-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+h2 {
+    color: #24618b;
+    margin-top: 20px;
+    margin-bottom: 18px;
+}
+
+.right h2:first-child {
+    margin-top: 18px;
+}
+
 .fact {
-    background-color: #f0f5ff;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 8px;
+    margin: 20px 0;
+    line-height: 1.5;
+    padding-left: 20px;
 }
 
 .back-button {
     display: inline-block;
-    margin-top: 20px;
-    padding: 10px 18px;
-    background-color: #243b64;
+    background-color: #24618b;
     color: white;
     text-decoration: none;
+    padding: 13px 22px;
     border-radius: 8px;
+    margin-top: 35px;
 }
 
-@media (max-width: 700px) {
+.back-button:hover {
+    background-color: #17466a;
+}
+
+@media (max-width: 800px) {
     .container {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
-    .left, .right {
-        width: 100%;
-        box-sizing: border-box;
+    .country-image {
+        height: 300px;
+    }
+
+    h1 {
+        font-size: 30px;
     }
 }
 </style>
@@ -78,56 +98,55 @@ h1 {
 
 <body>
 
-<header>
-    <h1>🇳🇦 Namibia</h1>
-</header>
+<h1>🇳🇦 Namibia</h1>
 
 <div class="container">
 
     <div class="left">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dead_Vlei,_Namibia.jpg"
-             alt="Dead Vlei in Namibia"
-             class="country-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1509316785289-025f5b846b35"
+            alt="Namibia desert landscape"
+            class="country-image"
+        >
+
+        <a href="index.html" class="back-button">
+            ← Back to Homepage
+        </a>
+
+    </div>
+
+    <div class="right">
 
         <h2>About Namibia</h2>
 
         <p>
-            Namibia is a country in southwestern Africa,
-            known for its vast deserts, beautiful landscapes
-            and unique wildlife. It is home to the famous
-            Namib Desert, traditional cultures and stunning
-            natural landmarks.
+            Namibia is a country in southwestern Africa, known for
+            its vast deserts, beautiful landscapes and unique wildlife.
+            It is home to the famous Namib Desert, traditional cultures
+            and stunning natural landmarks.
         </p>
 
-        <a href="index.html" class="back-button">← Back to Home</a>
-    </div>
-
-    <div class="right">
-        <h2>Interesting Facts</h2>
+        <h2>5 Interesting Facts About Namibia</h2>
 
         <div class="fact">
-            <h3>🏙️ Capital</h3>
-            <p>Windhoek is the capital and largest city of Namibia.</p>
+            1. Windhoek is the capital city of Namibia.
         </div>
 
         <div class="fact">
-            <h3>🗣️ Language</h3>
-            <p>English is the official language of Namibia.</p>
+            2. Namibia is home to the Namib Desert, one of the oldest deserts in the world.
         </div>
 
         <div class="fact">
-            <h3>🏜️ Namib Desert</h3>
-            <p>The Namib Desert is considered one of the oldest deserts in the world.</p>
+            3. English is the official language of Namibia.
         </div>
 
         <div class="fact">
-            <h3>🌳 Dead Vlei</h3>
-            <p>Dead Vlei is famous for its ancient dead trees, white clay ground and surrounding red sand dunes.</p>
+            4. Deadvlei is famous for its ancient trees surrounded by white clay and orange sand dunes.
         </div>
 
         <div class="fact">
-            <h3>🦁 Wildlife</h3>
-            <p>Namibia is home to elephants, lions, giraffes and many other animals.</p>
+            5. Namibia has wildlife such as elephants, giraffes, lions and rhinos.
         </div>
 
     </div>
