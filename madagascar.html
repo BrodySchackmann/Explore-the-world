@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,57 +19,55 @@ header {
 }
 
 h1 {
-    color: #21628f;
-    font-size: 36px;
     margin: 0;
+    color: #243b64;
 }
 
 .container {
     display: flex;
     gap: 35px;
     padding: 10px 5%;
-    align-items: flex-start;
 }
 
-.left {
+.left, .right {
     width: 50%;
-}
-
-.right {
-    width: 50%;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
 }
 
 .country-image {
     width: 100%;
+    height: 250px;
+    object-fit: cover;
     border-radius: 12px;
 }
 
-h2 {
-    color: #21628f;
+.right {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
 }
 
-li {
-    margin-bottom: 12px;
-    line-height: 1.6;
+.fact {
+    background-color: #f0f5ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
 }
 
 .back-button {
     display: inline-block;
-    background: #21628f;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background-color: #243b64;
     color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
     text-decoration: none;
-    margin: 25px 5%;
+    border-radius: 8px;
 }
 
 @media (max-width: 700px) {
     .container {
         flex-direction: column;
     }
+
     .left, .right {
         width: 100%;
         box-sizing: border-box;
@@ -85,35 +84,58 @@ li {
 
 <div class="container">
 
-    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5"
-     alt="Madagascar landscape"
-     class="country-image">
-   </div>
+    <div class="left">
 
-    <div class="right">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5"
+             alt="Madagascar landscape"
+             class="country-image">
+
         <h2>About Madagascar</h2>
 
         <p>
-        Madagascar is a large island country in the Indian Ocean,
-        off the southeastern coast of Africa. Its capital city
-        is Antananarivo. Madagascar is famous for its unique
-        wildlife, tropical forests and baobab trees.
+            Madagascar is an island country off the southeastern
+            coast of Africa, known for its unique wildlife,
+            tropical forests and beautiful landscapes. It is
+            home to many plants and animals that cannot be
+            found naturally anywhere else in the world.
         </p>
 
-        <h2>5 Interesting Facts About Madagascar</h2>
+        <a href="index.html" class="back-button">← Back to Home</a>
 
-        <ol>
-            <li>Antananarivo is the capital city of Madagascar.</li>
-            <li>Madagascar is the fourth-largest island in the world.</li>
-            <li>Lemurs naturally live in the wild in Madagascar.</li>
-            <li>Malagasy and French are the country's official languages.</li>
-            <li>Madagascar is famous for its giant baobab trees.</li>
-        </ol>
+    </div>
+
+    <div class="right">
+
+        <h2>Interesting Facts</h2>
+
+        <div class="fact">
+            <h3>🏙️ Capital</h3>
+            <p>Antananarivo is the capital and largest city of Madagascar.</p>
+        </div>
+
+        <div class="fact">
+            <h3>🗣️ Language</h3>
+            <p>Malagasy and French are the official languages.</p>
+        </div>
+
+        <div class="fact">
+            <h3>🐒 Lemurs</h3>
+            <p>Madagascar is famous for its lemurs, which are found naturally only on the island.</p>
+        </div>
+
+        <div class="fact">
+            <h3>🌳 Baobab Trees</h3>
+            <p>The island is home to the famous Avenue of the Baobabs, known for its enormous trees.</p>
+        </div>
+
+        <div class="fact">
+            <h3>🏝️ Island</h3>
+            <p>Madagascar is the fourth-largest island in the world.</p>
+        </div>
+
     </div>
 
 </div>
-
-<a href="index.html" class="back-button">← Back to Homepage</a>
 
 </body>
 </html>
