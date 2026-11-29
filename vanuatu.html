@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Vanuatu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    margin: 0;
+    color: #333;
+}
+header { padding: 25px 5%; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
+.container {
+    display: flex;
+    gap: 35px;
+    padding: 10px 5%;
+    align-items: flex-start;
+}
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+.country-image {
+    width: 100%;
+    border-radius: 12px;
+}
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
+}
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇻🇺 Vanuatu</h1>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Yasur.jpg"
+        alt="Mount Yasur volcano in Vanuatu">
+    </div>
+
+    <div class="right">
+        <h2>About Vanuatu</h2>
+
+        <p>
+        Vanuatu is an island country in the South Pacific Ocean.
+        Its capital city is Port Vila, located on the island of
+        Efate. The country is made up of many islands and is known
+        for its tropical beaches, volcanoes and traditional
+        Melanesian cultures.
+        </p>
+
+        <h2>5 Interesting Facts About Vanuatu</h2>
+
+        <ol>
+            <li>Vanuatu's capital city is Port Vila.</li>
+            <li>The country is made up of more than 80 islands.</li>
+            <li>Bislama, English and French are the official languages.</li>
+            <li>Mount Yasur is an active volcano on Tanna Island.</li>
+            <li>Vanuatu is located in the South Pacific Ocean.</li>
+        </ol>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-button">← Back to Homepage</a>
+
+</body>
+</html>
