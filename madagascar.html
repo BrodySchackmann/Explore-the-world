@@ -6,51 +6,94 @@
 <title>Explore Madagascar</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f5ff;
     margin: 0;
+    padding: 30px 5%;
     color: #333;
 }
-header { padding: 25px 5%; }
-h1 { color: #21628f; font-size: 36px; margin: 0; }
-.container {
-    display: flex;
-    gap: 35px;
-    padding: 10px 5%;
-    align-items: flex-start;
+
+h1 {
+    color: #24618b;
+    font-size: 38px;
+    margin-bottom: 40px;
 }
-.left { width: 50%; }
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.left {
+    width: 100%;
+}
+
 .right {
-    width: 50%;
-    background: white;
-    padding: 25px;
+    background-color: white;
+    padding: 26px;
     border-radius: 12px;
 }
-.country-image { width: 100%; border-radius: 12px; }
-h2 { color: #21628f; }
-li { margin-bottom: 12px; line-height: 1.6; }
+
+.country-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+h2 {
+    color: #24618b;
+    margin-top: 20px;
+    margin-bottom: 18px;
+}
+
+.right h2:first-child {
+    margin-top: 18px;
+}
+
+.fact {
+    margin: 20px 0;
+    line-height: 1.5;
+    padding-left: 20px;
+}
+
 .back-button {
     display: inline-block;
-    background: #21628f;
+    background-color: #24618b;
     color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
     text-decoration: none;
-    margin: 25px 5%;
+    padding: 13px 22px;
+    border-radius: 8px;
+    margin-top: 35px;
 }
-@media (max-width: 700px) {
-    .container { flex-direction: column; }
-    .left, .right { width: 100%; box-sizing: border-box; }
+
+.back-button:hover {
+    background-color: #17466a;
 }
-.map-container { padding: 10px 5% 30px; }
-.map-container h2 { color: #21628f; }
-.map-container iframe {
-    width: 100%;
-    height: 400px;
-    border: 0;
-    border-radius: 12px;
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .country-image {
+        height: 300px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
 }
+
+/* Rating Pop-up */
 .popup {
     display: none;
     position: fixed;
@@ -63,6 +106,7 @@ li { margin-bottom: 12px; line-height: 1.6; }
     justify-content: center;
     align-items: center;
 }
+
 .popup-content {
     background: white;
     padding: 30px;
@@ -71,6 +115,7 @@ li { margin-bottom: 12px; line-height: 1.6; }
     width: 300px;
     position: relative;
 }
+
 .close {
     position: absolute;
     right: 15px;
@@ -78,56 +123,78 @@ li { margin-bottom: 12px; line-height: 1.6; }
     font-size: 25px;
     cursor: pointer;
 }
-.stars { font-size: 35px; color: lightgray; cursor: pointer; }
-.stars span:hover { color: gold; }
+
+.stars {
+    font-size: 35px;
+    color: lightgray;
+    cursor: pointer;
+}
+
+.stars span:hover {
+    color: gold;
+}
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🇲🇬 Madagascar</h1>
-</header>
+<h1>🇲🇬 Madagascar</h1>
 
 <div class="container">
+
     <div class="left">
-        <img class="country-image"
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Baobab_Avenue_Madagascar.jpg"
-        alt="Avenue of the Baobabs in Madagascar">
+
+        <img
+    src="https://www.touropia.com/gfx/b/2025/12/Avenue_of_the_Baobabs-1024x683.jpg"
+    alt="Avenue of the Baobabs in Madagascar"
+    class="country-image"
+            >
+
+        <a href="index.html" class="back-button">
+            ← Back to Homepage
+        </a>
     </div>
 
     <div class="right">
+
         <h2>About Madagascar</h2>
+
         <p>
-        Madagascar is an island country off the southeastern coast
-        of Africa. Its capital city is Antananarivo. It is famous
-        for its unique wildlife, tropical forests and beautiful
-        landscapes. Many of its plants and animals cannot be found
-        anywhere else in the world.
+            Madagascar is a large island country in the Indian Ocean,
+            off the southeastern coast of Africa. Its capital city is
+            Antananarivo. Madagascar is famous for its unique wildlife,
+            tropical forests and baobab trees.
         </p>
 
         <h2>5 Interesting Facts About Madagascar</h2>
-        <ol>
-            <li>The capital city of Madagascar is Antananarivo.</li>
-            <li>Madagascar is the fourth-largest island in the world.</li>
-            <li>Many lemur species are native to Madagascar.</li>
-            <li>Malagasy and French are official languages.</li>
-            <li>The Avenue of the Baobabs is one of its most famous landmarks.</li>
-        </ol>
+        <div class="fact">
+            1. Antananarivo is the capital city of Madagascar.
+        </div>
+
+        <div class="fact">
+            2. Madagascar is the fourth-largest island in the world.
+        </div>
+
+        <div class="fact">
+            3. Lemurs are animals that are naturally found in Madagascar.
+        </div>
+
+        <div class="fact">
+            4. The Avenue of the Baobabs is one of Madagascar's most famous landmarks.
+        </div>
+        <div class="fact">
+            5. Madagascar is home to many plants and animals that cannot be found naturally anywhere else.
+        </div>
+
     </div>
-</div>
 
-<div class="map-container">
-    <h2>Where is Madagascar?</h2>
-    <iframe src="https://maps.google.com/maps?q=Madagascar&output=embed"
-    allowfullscreen loading="lazy"></iframe>
 </div>
-
-<a href="index.html" class="back-button">← Back to Homepage</a>
 
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
+
         <span class="close" onclick="closePopup()">&times;</span>
+
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
         <div class="stars">
@@ -137,33 +204,41 @@ li { margin-bottom: 12px; line-height: 1.6; }
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
+
         <p id="ratingMessage"></p>
+
     </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-    const popup = document.getElementById("ratingPopup");
-    if (!popup) return;
 
-    if (localStorage.getItem("hasRatedPopup") !== "true") {
-        popup.style.display = "flex";
+window.onload = function() {
+
+    if (!localStorage.getItem("hasRatedPopup")) {
+
+        document.getElementById("ratingPopup").style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-});
+
+};
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
+
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    document.querySelectorAll(".stars span").forEach((star, index) => {
+    let allStars = document.querySelectorAll(".stars span");
+
+    allStars.forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
+
 }
+
 </script>
 
 </body>
