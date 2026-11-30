@@ -13,53 +13,24 @@ body {
     margin: 0;
     color: #333;
 }
-
-header {
-    padding: 25px 5%;
-}
-
-h1 {
-    color: #21628f;
-    font-size: 36px;
-    margin: 0;
-}
-
+header { padding: 25px 5%; }
+h1 { color: #21628f; font-size: 36px; margin: 0; }
 .container {
     display: flex;
     gap: 35px;
     padding: 10px 5%;
     align-items: flex-start;
 }
-
-.left {
-    width: 50%;
-}
-
+.left { width: 50%; }
 .right {
     width: 50%;
     background: white;
     padding: 25px;
     border-radius: 12px;
 }
-
-.country-image {
-    width: 100%;
-    height: 470px;
-    min-height: 0;
-    max-height: 470px;
-    object-fit: cover;
-    border-radius: 12px;
-}
-
-h2 {
-    color: #21628f;
-}
-
-li {
-    margin-bottom: 12px;
-    line-height: 1.6;
-}
-
+.country-image { width: 100%; border-radius: 12px; }
+h2 { color: #21628f; }
+li { margin-bottom: 12px; line-height: 1.6; }
 .back-button {
     display: inline-block;
     background: #21628f;
@@ -69,18 +40,18 @@ li {
     text-decoration: none;
     margin: 25px 5%;
 }
-
 @media (max-width: 700px) {
-    .container {
-        flex-direction: column;
-    }
-    .left, .right {
-        width: 100%;
-        box-sizing: border-box;
-    }
+    .container { flex-direction: column; }
+    .left, .right { width: 100%; box-sizing: border-box; }
 }
-
-/* Rating Pop-up */
+.map-container { padding: 10px 5% 30px; }
+.map-container h2 { color: #21628f; }
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 12px;
+}
 .popup {
     display: none;
     position: fixed;
@@ -93,7 +64,6 @@ li {
     justify-content: center;
     align-items: center;
 }
-
 .popup-content {
     background: white;
     padding: 30px;
@@ -102,7 +72,6 @@ li {
     width: 300px;
     position: relative;
 }
-
 .close {
     position: absolute;
     right: 15px;
@@ -110,16 +79,12 @@ li {
     font-size: 25px;
     cursor: pointer;
 }
-
 .stars {
     font-size: 35px;
     color: lightgray;
     cursor: pointer;
 }
-
-.stars span:hover {
-    color: gold;
-}
+.stars span:hover { color: gold; }
 </style>
 </head>
 
@@ -130,47 +95,45 @@ li {
 </header>
 
 <div class="container">
-
     <div class="left">
         <img class="country-image"
-        src="https://upload.wikimedia.org/wikipedia/commons/d/dc/Ala-Archa_National_Park_in_Kyrgyzstan.jpg"
-        alt="Snowy mountains in Ala Archa National Park, Kyrgyzstan">
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Issyk-Kul.jpg"
+        alt="Issyk-Kul Lake in Kyrgyzstan">
     </div>
 
     <div class="right">
         <h2>About Kyrgyzstan</h2>
-
         <p>
         Kyrgyzstan is a landlocked country in Central Asia.
-        It borders Kazakhstan, Uzbekistan, Tajikistan and China.
-        Its capital city is Bishkek. Much of the country is
-        covered by the Tian Shan mountains, making it famous
-        for its beautiful mountain landscapes and lakes.
+        Its capital city is Bishkek. The country is known for
+        its beautiful mountains, lakes and traditional nomadic
+        culture. The Tian Shan mountains cover much of the country.
         </p>
 
         <h2>5 Interesting Facts About Kyrgyzstan</h2>
-
         <ol>
             <li>The capital city of Kyrgyzstan is Bishkek.</li>
-            <li>The national language is Kyrgyz, and Russian is also widely used.</li>
-            <li>Lake Issyk-Kul is one of the world's largest mountain lakes.</li>
-            <li>Traditional Kyrgyz homes called yurts are portable round tents.</li>
-            <li>The traditional sport Kok-Boru is played on horseback.</li>
+            <li>Kyrgyzstan is a landlocked country in Central Asia.</li>
+            <li>The national language is Kyrgyz.</li>
+            <li>Issyk-Kul is one of the world's largest mountain lakes.</li>
+            <li>Traditional yurts are an important part of Kyrgyz culture.</li>
         </ol>
     </div>
+</div>
 
+<div class="map-container">
+    <h2>Where is Kyrgyzstan?</h2>
+    <iframe src="https://maps.google.com/maps?q=Kyrgyzstan&output=embed"
+    allowfullscreen loading="lazy"></iframe>
 </div>
 
 <a href="index.html" class="back-button">← Back to Homepage</a>
 
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
-
         <span class="close" onclick="closePopup()">&times;</span>
-
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
-
         <div class="stars">
             <span onclick="rate(1)">★</span>
             <span onclick="rate(2)">★</span>
@@ -178,42 +141,33 @@ li {
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
-
         <p id="ratingMessage"></p>
-
     </div>
 </div>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const popup = document.getElementById("ratingPopup");
+    if (!popup) return;
 
-window.onload = function() {
-
-    if (!localStorage.getItem("hasRatedPopup")) {
-
-        document.getElementById("ratingPopup").style.display = "flex";
-
+    if (localStorage.getItem("hasRatedPopup") !== "true") {
+        popup.style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-
-};
+});
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
-
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    let allStars = document.querySelectorAll(".stars span");
-
-    allStars.forEach((star, index) => {
+    document.querySelectorAll(".stars span").forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
-
 }
-
 </script>
 
 </body>
