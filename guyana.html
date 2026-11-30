@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Explore Guyana</title>
-
 <style>
 body {
     font-family: Arial, sans-serif;
@@ -34,6 +32,10 @@ h1 {
 }
 .country-image {
     width: 100%;
+    max-width: 430px;
+    height: 330px;
+    object-fit: cover;
+    display: block;
     border-radius: 12px;
 }
 h2 { color: #21628f; }
@@ -56,19 +58,11 @@ li {
         width: 100%;
         box-sizing: border-box;
     }
+    .country-image {
+        max-width: 100%;
+    }
 }
-.map-container {
-    padding: 10px 5% 30px;
-}
-.map-container h2 {
-    color: #21628f;
-}
-.map-container iframe {
-    width: 100%;
-    height: 400px;
-    border: 0;
-    border-radius: 12px;
-}
+/* Rating Pop-up */
 .popup {
     display: none;
     position: fixed;
@@ -116,14 +110,13 @@ li {
 <div class="container">
 
     <div class="left">
-        <img class="country-image"
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaieteur%20Falls%2C%20Guyana.jpg"
-        alt="Kaieteur Falls in Guyana">
+    <img class="country-image"
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaieteur%20Falls%2C%20Guyana.jpg"
+    alt="Kaieteur Falls in Guyana">
     </div>
 
     <div class="right">
         <h2>About Guyana</h2>
-
         <p>
         Guyana is a country on the northern coast of South America.
         Its capital city is Georgetown. The country is known for
@@ -133,7 +126,6 @@ li {
         </p>
 
         <h2>5 Interesting Facts About Guyana</h2>
-
         <ol>
             <li>The capital city of Guyana is Georgetown.</li>
             <li>English is the official language of Guyana.</li>
@@ -145,17 +137,12 @@ li {
 
 </div>
 
-<div class="map-container">
-    <h2>Where is Guyana?</h2>
-    <iframe src="https://maps.google.com/maps?q=Guyana&output=embed"
-    allowfullscreen loading="lazy"></iframe>
-</div>
-
 <a href="index.html" class="back-button">← Back to Homepage</a>
-
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
+
         <span class="close" onclick="closePopup()">&times;</span>
+
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
 
@@ -166,22 +153,23 @@ li {
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
-
         <p id="ratingMessage"></p>
+
     </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-    const popup = document.getElementById("ratingPopup");
 
-    if (!popup) return;
+window.onload = function() {
 
-    if (localStorage.getItem("hasRatedPopup") !== "true") {
-        popup.style.display = "flex";
+    if (!localStorage.getItem("hasRatedPopup")) {
+
+        document.getElementById("ratingPopup").style.display = "flex";
+
         localStorage.setItem("hasRatedPopup", "true");
     }
-});
+
+};
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
@@ -191,10 +179,14 @@ function rate(stars) {
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    document.querySelectorAll(".stars span").forEach((star, index) => {
+    let allStars = document.querySelectorAll(".stars span");
+
+    allStars.forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
+
 }
+
 </script>
 
 </body>
