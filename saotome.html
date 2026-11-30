@@ -7,94 +7,51 @@
 <title>Explore São Tomé and Príncipe</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f5ff;
     margin: 0;
-    padding: 30px 5%;
     color: #333;
 }
-
+header {
+    padding: 25px 5%;
+}
 h1 {
-    color: #24618b;
-    font-size: 38px;
-    margin-bottom: 40px;
+    color: #21628f;
 }
-
 .container {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 35px;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px 5%;
+    align-items: flex-start;
 }
-
-.left {
+.container img {
     width: 100%;
-}
-
-.right {
-    background-color: white;
-    padding: 26px;
+    max-width: 450px;
     border-radius: 12px;
 }
-
-.country-image {
-    width: 100%;
-    height: 430px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
+.info {
+    flex: 1;
+    min-width: 280px;
 }
-
 h2 {
-    color: #24618b;
-    margin-top: 20px;
-    margin-bottom: 18px;
+    color: #21628f;
 }
-
-.right h2:first-child {
-    margin-top: 18px;
+.map-container {
+    padding: 10px 5% 30px;
 }
-
-.fact {
-    margin: 20px 0;
-    line-height: 1.5;
-    padding-left: 20px;
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 12px;
 }
-
-.back-button {
+a {
+    color: #21628f;
+    margin: 20px 5%;
     display: inline-block;
-    background-color: #24618b;
-    color: white;
-    text-decoration: none;
-    padding: 13px 22px;
-    border-radius: 8px;
-    margin-top: 35px;
 }
-
-.back-button:hover {
-    background-color: #17466a;
-}
-
-@media (max-width: 800px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
-
-    .country-image {
-        height: 300px;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-}
-
-/* Rating Pop-up */
 .popup {
     display: none;
     position: fixed;
@@ -107,7 +64,6 @@ h2 {
     justify-content: center;
     align-items: center;
 }
-
 .popup-content {
     background: white;
     padding: 30px;
@@ -116,7 +72,6 @@ h2 {
     width: 300px;
     position: relative;
 }
-
 .close {
     position: absolute;
     right: 15px;
@@ -124,13 +79,11 @@ h2 {
     font-size: 25px;
     cursor: pointer;
 }
-
 .stars {
     font-size: 35px;
     color: lightgray;
     cursor: pointer;
 }
-
 .stars span:hover {
     color: gold;
 }
@@ -139,71 +92,47 @@ h2 {
 
 <body>
 
-<h1>🇸🇹 São Tomé and Príncipe</h1>
+<header>
+    <h1>🇸🇹 São Tomé and Príncipe</h1>
+</header>
 
 <div class="container">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pico_Cao_Grande.jpg" alt="Pico Cão Grande in São Tomé and Príncipe">
 
-    <div class="left">
-
-        <img
-            src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57"
-            alt="Tropical island landscape"
-            class="country-image"
-        >
-
-        <a href="index.html" class="back-button">
-            ← Back to Homepage
-        </a>
-
-    </div>
-
-    <div class="right">
-
+    <div class="info">
         <h2>About São Tomé and Príncipe</h2>
-
         <p>
-            São Tomé and Príncipe is a small island country located
-            in the Gulf of Guinea, off the western coast of Central Africa.
-            It is known for its tropical rainforests, beautiful beaches,
-            volcanic landscapes and rich biodiversity. Its capital city
-            is São Tomé.
+            São Tomé and Príncipe is an island country in the Gulf of
+            Guinea, off the west coast of Central Africa. It is known
+            for its tropical rainforests, volcanic landscapes and
+            beautiful beaches. Its capital city is São Tomé. The
+            country is also famous for growing cocoa and coffee.
         </p>
 
-        <h2>5 Interesting Facts About São Tomé and Príncipe</h2>
-
-        <div class="fact">
-            1. São Tomé is the capital and largest city of the country.
-        </div>
-
-        <div class="fact">
-            2. Portuguese is the official language.
-        </div>
-
-        <div class="fact">
-            3. The country consists of two main islands: São Tomé and Príncipe.
-        </div>
-
-        <div class="fact">
-            4. São Tomé and Príncipe was once an important producer of cocoa.
-        </div>
-
-        <div class="fact">
-            5. The islands are home to unique plants and animals, including several species found nowhere else in the world.
-        </div>
-
+        <h2>Interesting Facts</h2>
+        <ul>
+            <li>The capital city is São Tomé.</li>
+            <li>Portuguese is the official language.</li>
+            <li>The country consists of two main islands and several smaller islands.</li>
+            <li>Pico Cão Grande is a famous volcanic rock formation.</li>
+            <li>Cocoa production has played an important role in the country's history.</li>
+        </ul>
     </div>
-
 </div>
 
-<!-- Rating Pop-up -->
+<div class="map-container">
+    <h2>Where is São Tomé and Príncipe?</h2>
+    <iframe src="https://maps.google.com/maps?q=Sao%20Tome%20and%20Principe&output=embed"
+        allowfullscreen loading="lazy"></iframe>
+</div>
+
+<a href="index.html">← Back to Homepage</a>
+
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
-
         <span class="close" onclick="closePopup()">&times;</span>
-
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
-
         <div class="stars">
             <span onclick="rate(1)">★</span>
             <span onclick="rate(2)">★</span>
@@ -211,42 +140,34 @@ h2 {
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
-
         <p id="ratingMessage"></p>
-
     </div>
 </div>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const popup = document.getElementById("ratingPopup");
 
-window.onload = function() {
+    if (!popup) return;
 
-    if (!localStorage.getItem("hasRatedPopup")) {
-
-        document.getElementById("ratingPopup").style.display = "flex";
-
+    if (localStorage.getItem("hasRatedPopup") !== "true") {
+        popup.style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-
-};
+});
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
-
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    let allStars = document.querySelectorAll(".stars span");
-
-    allStars.forEach((star, index) => {
+    document.querySelectorAll(".stars span").forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
-
 }
-
 </script>
 
 </body>
