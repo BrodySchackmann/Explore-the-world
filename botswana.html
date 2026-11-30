@@ -58,6 +58,20 @@ li {
     }
 }
 
+/* Map */
+.map-container {
+    padding: 10px 5% 30px;
+}
+.map-container h2 {
+    color: #21628f;
+}
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 12px;
+}
+
 /* Rating Pop-up */
 .popup {
     display: none;
@@ -71,7 +85,6 @@ li {
     justify-content: center;
     align-items: center;
 }
-
 .popup-content {
     background: white;
     padding: 30px;
@@ -80,7 +93,6 @@ li {
     width: 300px;
     position: relative;
 }
-
 .close {
     position: absolute;
     right: 15px;
@@ -88,13 +100,11 @@ li {
     font-size: 25px;
     cursor: pointer;
 }
-
 .stars {
     font-size: 35px;
     color: lightgray;
     cursor: pointer;
 }
-
 .stars span:hover {
     color: gold;
 }
@@ -110,11 +120,11 @@ li {
 <div class="container">
 
     <div class="left">
-    <img class="country-image"
-    src="https://commons.wikimedia.org/wiki/Special:FilePath/Okavango_Delta.jpg"
-    alt="Okavango Delta in Botswana">
+        <img class="country-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Okavango_Delta.jpg"
+        alt="Okavango Delta in Botswana">
     </div>
-    
+
     <div class="right">
         <h2>About Botswana</h2>
 
@@ -139,11 +149,19 @@ li {
 
 </div>
 
+<div class="map-container">
+    <h2>Where is Botswana?</h2>
+    <iframe
+        src="https://maps.google.com/maps?q=Botswana&output=embed"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+</div>
+
 <a href="index.html" class="back-button">← Back to Homepage</a>
 
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
-
         <span class="close" onclick="closePopup()">&times;</span>
 
         <h2>Enjoying Explore the World?</h2>
@@ -158,40 +176,35 @@ li {
         </div>
 
         <p id="ratingMessage"></p>
-
     </div>
 </div>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const popup = document.getElementById("ratingPopup");
 
-window.onload = function() {
+    if (!popup) return;
 
-    if (!localStorage.getItem("hasRatedPopup")) {
-
-        document.getElementById("ratingPopup").style.display = "flex";
-
+    if (localStorage.getItem("hasRatedPopup") !== "true") {
+        popup.style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-
-};
+});
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
-
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    let allStars = document.querySelectorAll(".stars span");
+    const allStars = document.querySelectorAll(".stars span");
 
     allStars.forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
-
 }
-
 </script>
 
 </body>
