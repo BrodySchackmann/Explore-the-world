@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,52 +12,45 @@ body {
     margin: 0;
     color: #333;
 }
-header { padding: 25px 5%; }
+header {
+    padding: 25px 5%;
+}
 h1 {
     color: #21628f;
-    font-size: 36px;
-    margin: 0;
 }
 .container {
     display: flex;
-    gap: 35px;
-    padding: 10px 5%;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px 5%;
     align-items: flex-start;
 }
-.left { width: 50%; }
-.right {
-    width: 50%;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-}
-.country-image {
+.container img {
     width: 100%;
+    max-width: 450px;
     border-radius: 12px;
 }
-h2 { color: #21628f; }
-li {
-    margin-bottom: 12px;
-    line-height: 1.6;
+.info {
+    flex: 1;
+    min-width: 280px;
 }
-.back-button {
+h2 {
+    color: #21628f;
+}
+.map-container {
+    padding: 10px 5% 30px;
+}
+.map-container iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 12px;
+}
+a {
+    color: #21628f;
+    margin: 20px 5%;
     display: inline-block;
-    background: #21628f;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 8px;
-    text-decoration: none;
-    margin: 25px 5%;
 }
-@media (max-width: 700px) {
-    .container { flex-direction: column; }
-    .left, .right {
-        width: 100%;
-        box-sizing: border-box;
-    }
-}
-
-/* Rating Pop-up */
 .popup {
     display: none;
     position: fixed;
@@ -71,7 +63,6 @@ li {
     justify-content: center;
     align-items: center;
 }
-
 .popup-content {
     background: white;
     padding: 30px;
@@ -80,7 +71,6 @@ li {
     width: 300px;
     position: relative;
 }
-
 .close {
     position: absolute;
     right: 15px;
@@ -88,13 +78,11 @@ li {
     font-size: 25px;
     cursor: pointer;
 }
-
 .stars {
     font-size: 35px;
     color: lightgray;
     cursor: pointer;
 }
-
 .stars span:hover {
     color: gold;
 }
@@ -108,47 +96,42 @@ li {
 </header>
 
 <div class="container">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_Islands,_Palau.jpg" alt="Rock Islands in Palau">
 
-    <div class="left">
-    <img class="country-image"
-    src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock%20Islands%2C%20Palau.jpg"
-    alt="Rock Islands in Palau">
-    </div>
-
-    <div class="right">
+    <div class="info">
         <h2>About Palau</h2>
-
         <p>
-        Palau is an island country in the western Pacific Ocean.
-        Its capital city is Ngerulmud, located on Babeldaob Island.
-        Palau is famous for its clear blue waters, coral reefs
-        and hundreds of islands. Its marine environment is home
-        to many different types of sea life.
+            Palau is an island country in the western Pacific Ocean.
+            It is known for its clear blue water, coral reefs and
+            beautiful tropical islands. Its capital is Ngerulmud,
+            located on the island of Babeldaob. Palau is also famous
+            for its marine life and the Rock Islands.
         </p>
 
-        <h2>5 Interesting Facts About Palau</h2>
-
-        <ol>
+        <h2>Interesting Facts</h2>
+        <ul>
             <li>The capital city of Palau is Ngerulmud.</li>
             <li>Palau is made up of more than 300 islands.</li>
-            <li>Palauan and English are the official languages.</li>
-            <li>The Rock Islands Southern Lagoon is a UNESCO World Heritage Site.</li>
-            <li>Palau is known for its rich marine biodiversity and coral reefs.</li>
-        </ol>
+            <li>Palauan and English are official languages.</li>
+            <li>The Rock Islands are a famous natural attraction.</li>
+            <li>Palau was one of the first countries to create a shark sanctuary.</li>
+        </ul>
     </div>
-
 </div>
 
-<a href="index.html" class="back-button">← Back to Homepage</a>
+<div class="map-container">
+    <h2>Where is Palau?</h2>
+    <iframe src="https://maps.google.com/maps?q=Palau&output=embed"
+        allowfullscreen loading="lazy"></iframe>
+</div>
+
+<a href="index.html">← Back to Homepage</a>
 
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
-
         <span class="close" onclick="closePopup()">&times;</span>
-
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
-
         <div class="stars">
             <span onclick="rate(1)">★</span>
             <span onclick="rate(2)">★</span>
@@ -156,42 +139,34 @@ li {
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
-
         <p id="ratingMessage"></p>
-
     </div>
 </div>
 
 <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const popup = document.getElementById("ratingPopup");
 
-window.onload = function() {
+    if (!popup) return;
 
-    if (!localStorage.getItem("hasRatedPopup")) {
-
-        document.getElementById("ratingPopup").style.display = "flex";
-
+    if (localStorage.getItem("hasRatedPopup") !== "true") {
+        popup.style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-
-};
+});
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
-
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    let allStars = document.querySelectorAll(".stars span");
-
-    allStars.forEach((star, index) => {
+    document.querySelectorAll(".stars span").forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
-
 }
-
 </script>
 
 </body>
