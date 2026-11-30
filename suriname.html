@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Explore Suriname</title>
-
 <style>
 body {
     font-family: Arial, sans-serif;
@@ -13,32 +13,50 @@ body {
     color: #333;
 }
 header { padding: 25px 5%; }
-h1, h2 { color: #21628f; }
+h1 {
+    color: #21628f;
+    font-size: 36px;
+    margin: 0;
+}
 .container {
     display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 20px 5%;
+    gap: 35px;
+    padding: 10px 5%;
     align-items: flex-start;
 }
-.container img {
-    width: 100%;
-    max-width: 450px;
+.left { width: 50%; }
+.right {
+    width: 50%;
+    background: white;
+    padding: 25px;
     border-radius: 12px;
 }
-.info { flex: 1; min-width: 280px; }
-.map-container { padding: 10px 5% 30px; }
-.map-container iframe {
+.country-image {
     width: 100%;
-    height: 400px;
-    border: 0;
     border-radius: 12px;
 }
-a {
-    color: #21628f;
-    margin: 20px 5%;
+h2 { color: #21628f; }
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.back-button {
     display: inline-block;
+    background: #21628f;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 25px 5%;
 }
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    .left, .right {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* Rating Pop-up */
 .popup {
     display: none;
     position: fixed;
@@ -51,6 +69,7 @@ a {
     justify-content: center;
     align-items: center;
 }
+
 .popup-content {
     background: white;
     padding: 30px;
@@ -59,6 +78,7 @@ a {
     width: 300px;
     position: relative;
 }
+
 .close {
     position: absolute;
     right: 15px;
@@ -71,7 +91,10 @@ a {
     color: lightgray;
     cursor: pointer;
 }
-.stars span:hover { color: gold; }
+
+.stars span:hover {
+    color: gold;
+}
 </style>
 </head>
 
@@ -82,40 +105,42 @@ a {
 </header>
 
 <div class="container">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Central_Suriname_Nature_Reserve.jpg" alt="Rainforest in Suriname">
 
-    <div class="info">
+  <div class="left">
+    <img class="country-image"
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Waterkant_2008.jpg/1920px-Waterkant_2008.jpg"
+    alt="Waterkant in Paramaribo, Suriname">
+  </div>
+
+    <div class="right">
         <h2>About Suriname</h2>
         <p>
-            Suriname is a country on the northeastern coast of South America.
-            It is known for its tropical rainforests, rivers and diverse
-            cultures. Its capital city is Paramaribo. Much of the country
-            is covered by rainforest, and its interior contains many
-            natural landscapes and wildlife.
+        Suriname is a small country on the northeastern coast
+        of South America. Its capital city is Paramaribo.
+        It is known for its tropical rainforests, diverse cultures
+        and many different languages. Much of the country is
+        covered by forests and natural landscapes.
         </p>
 
-        <h2>Interesting Facts</h2>
-        <ul>
+        <h2>5 Interesting Facts About Suriname</h2>
+        <ol>
             <li>The capital city of Suriname is Paramaribo.</li>
-            <li>Dutch is the official language.</li>
+            <li>Dutch is the official language of the country.</li>
             <li>Suriname is the smallest independent country in South America by area.</li>
-            <li>Much of the country is covered by tropical rainforest.</li>
+            <li>Much of Suriname is covered by tropical rainforest.</li>
             <li>The Central Suriname Nature Reserve is a UNESCO World Heritage Site.</li>
-        </ul>
+        </ol>
     </div>
+
 </div>
 
-<div class="map-container">
-    <h2>Where is Suriname?</h2>
-    <iframe src="https://maps.google.com/maps?q=Suriname&output=embed"
-        allowfullscreen loading="lazy"></iframe>
-</div>
-
-<a href="index.html">← Back to Homepage</a>
-
+<a href="index.html" class="back-button">← Back to Homepage</a>
+<!-- Rating Pop-up -->
 <div id="ratingPopup" class="popup">
     <div class="popup-content">
+
         <span class="close" onclick="closePopup()">&times;</span>
+
         <h2>Enjoying Explore the World?</h2>
         <p>How would you rate your experience?</p>
         <div class="stars">
@@ -125,34 +150,41 @@ a {
             <span onclick="rate(4)">★</span>
             <span onclick="rate(5)">★</span>
         </div>
+
         <p id="ratingMessage"></p>
+
     </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-    const popup = document.getElementById("ratingPopup");
 
-    if (!popup) return;
+window.onload = function() {
 
-    if (localStorage.getItem("hasRatedPopup") !== "true") {
-        popup.style.display = "flex";
+    if (!localStorage.getItem("hasRatedPopup")) {
+
+        document.getElementById("ratingPopup").style.display = "flex";
         localStorage.setItem("hasRatedPopup", "true");
     }
-});
+
+};
 
 function closePopup() {
     document.getElementById("ratingPopup").style.display = "none";
 }
 
 function rate(stars) {
+
     document.getElementById("ratingMessage").innerHTML =
         "Thank you for rating us " + stars + "/5 stars!";
 
-    document.querySelectorAll(".stars span").forEach((star, index) => {
+    let allStars = document.querySelectorAll(".stars span");
+
+    allStars.forEach((star, index) => {
         star.style.color = index < stars ? "gold" : "lightgray";
     });
+
 }
+
 </script>
 
 </body>
